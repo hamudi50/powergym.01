@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PowerGym - Join Now</title>
+    <style>
+        * { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; min-height: 100vh; }
+        body { font-family: Arial, sans-serif; background-color: #f0f0f0; display: flex; flex-direction: column; }
+        
+        #header { background-color: #222; color: white; padding: 30px; text-align: center; border-bottom: 5px solid #e74c3c; width: 100%; }
+        .title-text { color: #e74c3c; }
+        
+        .nav-bar { background-color: #444; padding: 15px; text-align: center; width: 100%; }
+        .nav-bar a { color: white; text-decoration: none; margin: 0 20px; font-size: 18px; transition: 0.3s; }
+        .nav-bar a:hover { color: #e74c3c; }
+        .nav-bar a.active { color: #e74c3c; font-weight: bold; }
+        
+        #main-content { width: 80%; max-width: 600px; margin: 20px auto; background-color: white; padding: 30px; border: 1px solid #ccc; }
+        .section-title { color: #222; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; margin-bottom: 20px; }
+        
+        .form-group { margin-bottom: 15px; }
+        label { font-weight: bold; display: block; margin-bottom: 5px; }
+        
+        input[type="text"], input[type="email"], select { width: 100%; padding: 10px; border: 1px solid #999; transition: 0.2s; }
+        input:focus, select:focus { border: 2px solid #e74c3c; background-color: #fdf2f1; outline: none; }
+        
+        #submitBtn { background-color: #e74c3c; color: white; padding: 12px 20px; border: none; font-size: 16px; cursor: pointer; width: 100%; margin-top: 10px; transition: 0.3s; }
+        #submitBtn:hover { background-color: #222; color: #e74c3c; font-weight: bold; }
+        
+        #messageBox { display: none; padding: 15px; margin-top: 20px; border: 1px solid black; font-weight: bold; text-align: center; }
+        .error-style { background-color: #ffcccc; color: red; }
+        .success-style { background-color: #ccffcc; color: green; }
+        
+        #footer { background-color: #222; color: white; text-align: center; padding: 15px; margin-top: auto; width: 100%; }
+    </style>
+</head>
+<body>
+
+    <div id="header">
+        <h1>Join <span class="title-text">PowerGym</span></h1>
+    </div>
+
+    <div class="nav-bar">
+        <a href="index.html">Home</a>
+        <a href="trainers.html">Trainers</a>
+        <a href="membership.html" class="active">Join Now</a>
+    </div>
+
+    <div id="main-content">
+        <h2 class="section-title">Registration Form</h2>
+        
+        <div class="form-group">
+            <label>Full Name:</label>
+            <input type="text" id="fname" placeholder="Enter your full name">
+        </div>
+        
+        <div class="form-group">
+            <label>Email Address:</label>
+            <input type="email" id="email" placeholder="example@email.com">
+        </div>
+
+        <div class="form-group">
+            <label>Choose a Plan:</label>
+            <select id="gymPlan">
+                <option value="">-- Select a Plan --</option>
+                <option value="Basic">Basic - $25/month</option>
+                <option value="Pro">Pro - $45/month</option>
+            </select>
+        </div>
+
+        <button id="submitBtn" onclick="checkFormData()">Submit Registration</button>
+
+        <div id="messageBox"></div>
+    </div>
+
+    <div id="footer">
+        <p>&copy; 2026 PowerGym | Project made by mohammed</p>
+    </div>
+
+    <script>
+        function checkFormData() {
+            var nameValue = document.getElementById("fname").value;
+            var emailValue = document.getElementById("email").value;
+            var planValue = document.getElementById("gymPlan").value;
+            var msgBox = document.getElementById("messageBox");
+
+            if (nameValue == "" || emailValue == "" || planValue == "") {
+                msgBox.innerHTML = "Error: Please fill out all fields!";
+                msgBox.className = "error-style";
+                msgBox.style.display = "block";
+            } else {
+                msgBox.innerHTML = "Success! Thank you " + nameValue + " for joining our " + planValue + " plan.";
+                msgBox.className = "success-style";
+                msgBox.style.display = "block";
+            }
+        }
+    </script>
+
+</body>
+</html>

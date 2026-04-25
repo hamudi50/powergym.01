@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PowerGym - Trainers</title>
+    <style>
+        * { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; min-height: 100vh; }
+        body { font-family: Arial, sans-serif; background-color: #f0f0f0; display: flex; flex-direction: column; }
+        
+        #header { background-color: #222; color: white; padding: 30px; text-align: center; border-bottom: 5px solid #e74c3c; width: 100%; }
+        .title-text { color: #e74c3c; }
+        
+        .nav-bar { background-color: #444; padding: 15px; text-align: center; width: 100%; }
+        .nav-bar a { color: white; text-decoration: none; margin: 0 20px; font-size: 18px; transition: 0.3s; }
+        .nav-bar a:hover { color: #e74c3c; }
+        .nav-bar a.active { color: #e74c3c; font-weight: bold; }
+        
+        #main-content { width: 80%; max-width: 900px; margin: 20px auto; background-color: white; padding: 20px; border: 1px solid #ccc; }
+        .section-title { color: #222; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; }
+        
+        #searchBox { width: 50%; padding: 10px; margin-bottom: 20px; border: 1px solid #999; transition: 0.3s; }
+        #searchBox:focus { border-color: #e74c3c; outline: none; background-color: #fffdfd; }
+        
+        .trainer-card { border: 1px solid #777; padding: 15px; margin-bottom: 15px; background-color: #f9f9f9; transition: 0.3s; }
+        .trainer-card:hover { border-left: 10px solid #e74c3c; transform: scale(1.01); background-color: #fff; }
+        .trainer-name { color: #e74c3c; margin: 0 0 10px 0; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid black; padding: 10px; text-align: left; }
+        th { background-color: #ddd; }
+        tr:hover { background-color: #f2f2f2; }
+        
+        #footer { background-color: #222; color: white; text-align: center; padding: 15px; margin-top: auto; width: 100%; }
+    </style>
+</head>
+<body>
+
+    <div id="header">
+        <h1>Meet Our <span class="title-text">Trainers</span></h1>
+    </div>
+
+    <div class="nav-bar">
+        <a href="index.html">Home</a>
+        <a href="trainers.html" class="active">Trainers</a>
+        <a href="membership.html">Join Now</a>
+    </div>
+
+    <div id="main-content">
+        <h2 class="section-title">Search for a Trainer</h2>
+        <input type="text" id="searchBox" placeholder="Type trainer name..." onkeyup="searchTrainer()">
+        <div id="trainer-list"></div>
+
+        <h2 class="section-title" style="margin-top: 40px;">Trainer Certifications</h2>
+        <table id="certTable">
+            <tr>
+                <th>Trainer Name</th>
+                <th>Certification</th>
+                <th>Year</th>
+            </tr>
+            <tr>
+                <td>Ahmed Ali</td>
+                <td>Strength Specialist</td>
+                <td>2019</td>
+            </tr>
+            <tr>
+                <td>Sara Hassan</td>
+                <td>Yoga Teacher</td>
+                <td>2020</td>
+            </tr>
+            <tr>
+                <td>Omar Khalid</td>
+                <td>Cardio Expert</td>
+                <td>2021</td>
+            </tr>
+        </table>
+    </div>
+
+    <div id="footer">
+        <p>&copy; 2026 PowerGym | Project made by mohammed</p>
+    </div>
+
+    <script>
+        var trainersData = [
+            { name: "Ahmed Ali", spec: "Strength Training", exp: "6 years" },
+            { name: "Sara Hassan", spec: "Yoga & Pilates", exp: "5 years" },
+            { name: "Omar Khalid", spec: "Cardio", exp: "4 years" }
+        ];
+
+        function displayTrainers(list) {
+            var listContainer = document.getElementById("trainer-list");
+            listContainer.innerHTML = ""; 
+            for (var i = 0; i < list.length; i++) {
+                var t = list[i];
+                var htmlCode = "<div class='trainer-card'>";
+                htmlCode += "<h3 class='trainer-name'>" + t.name + "</h3>";
+                htmlCode += "<p><strong>Specialty:</strong> " + t.spec + "</p>";
+                htmlCode += "<p><strong>Experience:</strong> " + t.exp + "</p>";
+                htmlCode += "</div>";
+                listContainer.innerHTML += htmlCode;
+            }
+        }
+
+        function searchTrainer() {
+            var inputText = document.getElementById("searchBox").value.toLowerCase();
+            var filteredList = [];
+            for (var i = 0; i < trainersData.length; i++) {
+                if (trainersData[i].name.toLowerCase().includes(inputText)) {
+                    filteredList.push(trainersData[i]);
+                }
+            }
+            displayTrainers(filteredList);
+        }
+
+        window.onload = function() {
+            displayTrainers(trainersData);
+        };
+    </script>
+
+</body>
+</html>
